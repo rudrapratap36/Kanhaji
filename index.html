@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kanha Pixa | AI Creative Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/fabric@5.3.0/dist/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;700;900&family=Playfair+Display:wght@700;900&family=Montserrat:wght@800&family=Roboto+Mono&family=Dancing+Script:wght@700&family=Pacifico&display=swap');
+        
+        :root {
+            --navy: #001b3a;
+            --yellow: #ffcc00;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            background-color: #ffffff;
+            color: #001b3a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .is-editor { overflow: hidden !important; height: 100vh; position: fixed; width: 100%; }
+        .is-landing { overflow-y: auto !important; height: auto; position: relative; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #001b3a; }
+        
+        /* Fixed: Sidebar scrollable logic */
+        .sidebar-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            background: white;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .canvas-container {
+            margin: auto !important;
+            box-shadow: 0 10px 40px -10px rgba(0, 27, 58, 0.1);
+            background-color: transparent !important;
+        }
+        
+        .lower-canvas, .upper-canvas { background-color: transparent !important; }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .sidebar-anim { transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .editor-grid-bg {
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        @media print {
+            @page { size: A4; margin: 0; }
+            .no-print { display: none !important; }
+            body, html { height: auto !important; overflow: visible !important; position: static !important; background: white !important; }
+            main { background: white !important; padding: 0 !important; margin: 0 !important; display: block !important; overflow: visible !important; width: 100% !important; }
+            .pdf-page-wrapper { box-shadow: none !important; margin: 0 !important; border: none !important; page-break-after: always; width: 100% !important; }
+            .canvas-container { box-shadow: none !important; }
+            div[style*="scale"] { transform: scale(1) !important; width: 100% !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+</head>
+<body class="is-landing">
+    <div id="root"></div>
+</body>
+</html>

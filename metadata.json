@@ -1,0 +1,8 @@
+{
+  "name": "Kanha Pixa",
+  "description": "A comprehensive Canva-like design platform with AI-powered logo generation, poster creation, image editing, video generation, and PDF tools.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
